@@ -122,7 +122,7 @@ class PyBirdTestCase(MockBirdTestBase):
         for correctness."""
         ps2_status = self.pybird.get_peer_status("PS2")
         assert ps2_status["up"]
-        assert ps2_status["last_change"] == datetime(2010, 6, 29)
+        assert ps2_status["last_change"] == datetime(2010, 6, 29, 9, 12, 27)
         assert ps2_status["state"] == "Established"
         assert ps2_status["routes_imported"] == 24
         assert ps2_status["routes_exported"] == 23
@@ -134,7 +134,7 @@ class PyBirdTestCase(MockBirdTestBase):
         ps1_status = self.pybird.get_peer_status("PS1")
         self.assertFalse(ps1_status["up"])
 
-        assert ps1_status["last_change"] == datetime(2010, 6, 29)
+        assert ps1_status["last_change"] == datetime(2010, 6, 29, 9, 12, 27)
         assert ps1_status["state"] == "Passive"
 
     def test_specific_peer_prefixes_announced(self):
@@ -219,8 +219,8 @@ class MockBirdTestCase(MockBirdTestBase):
             data
             == """
 0001 BIRD 1.3.0 ready.
-2002-name     proto    table    state  since       info
-1002-device1  Device   master   up     2010-06-29  
+2002-name     proto    table    state  since                info
+1002-device1  Device   master   up     2010-06-29 09:12:27  
 1006-  Preference:     240
   Input filter:   ACCEPT
   Output filter:  REJECT
@@ -231,7 +231,7 @@ class MockBirdTestCase(MockBirdTestBase):
     Export updates:              0          0          0        ---          0
     Export withdraws:            0        ---        ---        ---          0
 
-1002-P_PS1    Pipe     master   up     2010-06-29  => T_PS1
+1002-P_PS1    Pipe     master   up     2010-06-29 09:12:27  => T_PS1
 1006-  Preference:     70
   Input filter:   <NULL>
   Output filter:  <NULL>
@@ -242,7 +242,7 @@ class MockBirdTestCase(MockBirdTestBase):
     Export updates:              0          0          0          0          0
     Export withdraws:            0          0        ---          0          0
 
-1002-PS1      BGP      T_PS1    start  2010-06-29  Passive       
+1002-PS1      BGP      T_PS1    start  2010-06-29 09:12:27  Passive       
 1006-  Description:    Peering AS8954 - InTouch
   Preference:     100
   Input filter:   ACCEPT
@@ -255,7 +255,7 @@ class MockBirdTestCase(MockBirdTestBase):
     Export withdraws:            0        ---        ---        ---          0
   BGP state:          Passive
 
-1002-P_PS2    Pipe     master   up     2010-06-29  => T_PS2
+1002-P_PS2    Pipe     master   up     2010-06-29 09:12:27  => T_PS2
 1006-  Preference:     70
   Input filter:   <NULL>
   Output filter:  <NULL>
@@ -266,7 +266,7 @@ class MockBirdTestCase(MockBirdTestBase):
     Export updates:              0          0          0          0          0
     Export withdraws:            0          0        ---          0          0
 
-1002-PS2      BGP      T_PS2    start  2010-06-29  Established       
+1002-PS2      BGP      T_PS2    start  2010-06-29 09:12:27  Established       
 1006-  Description:    Peering AS8954 - InTouch
   Preference:     100
   Input filter:   ACCEPT
