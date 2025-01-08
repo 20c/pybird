@@ -480,7 +480,7 @@ class PyBird:
             state = None
             up = None
 
-        raw_datetime = elements[4]
+        raw_datetime = f"{elements[4]} {elements[5]}"
         last_change = self._calculate_datetime(raw_datetime)
 
         return {
