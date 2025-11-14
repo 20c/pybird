@@ -478,7 +478,7 @@ class PyBird:
         if not self.socket_file:
             return data
 
-        peers = self._parse_peer_data(data=data, data_contains_detail=True)
+        peers = self._parse_rpki_data(data=data, data_contains_detail=True)
 
         if not peer_name:
             return peers
